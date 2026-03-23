@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Completo - SUVISA GT</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-top: 10px solid #002b5e;
+        }
+        h1, h2, h3 { color: #002b5e; }
+        h4 { color: #d32f2f; margin-bottom: 5px; }
+        .header-logo { text-align: center; margin-bottom: 30px; }
+        .header-logo h1 { margin: 0; font-size: 28px; }
+        .header-logo p { color: #d32f2f; font-weight: bold; margin-top: 5px; }
+        .form-section { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px dashed #eee; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+        .form-control { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background-color: #f9f9f9; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .radio-inline { display: inline-block; margin-right: 15px; font-weight: normal; }
+        .pregunta-bloque { background: #fafafa; padding: 15px; border-radius: 5px; margin-bottom: 15px; border-left: 4px solid #002b5e; }
+        .btn-descargar {
+            display: block; width: 100%; padding: 15px; background-color: #002b5e; color: white;
+            text-align: center; font-size: 18px; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px;
+        }
+        .btn-descargar:hover { background-color: #001f44; }
+        
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+            .btn-descargar { display: none; }
+            .form-section { page-break-inside: avoid; border-bottom: 1px solid #000; }
+            .form-control { border: none; border-bottom: 1px solid #000; background: transparent; padding-left: 0; }
+            .pregunta-bloque { border: none; background: transparent; padding: 0; margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="formulario-suvisa">
+    
+    <div class="header-logo">
+        <h1>SUVISA</h1>
+        <h2>TU GESTIÓN CONFIABLE</h2>
+        <p>DATOS PARA COMPLETAR EL FORMULARIO EN LÍNEA:</p>
+    </div>
+
+    <div class="form-section">
+        <h3>Hombres y Mujeres de 16 a 59 años:</h3>
+        <div class="form-group"><label>Dirección completa de residencia:</label><input type="text" class="form-control"></div>
+        <div class="grid-2">
+            <div class="form-group"><label>Números de teléfono (1):</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Números de teléfono (2):</label><input type="text" class="form-control"></div>
+        </div>
+        <div class="form-group"><label>Correo electrónico:</label><input type="text" class="form-control"></div>
+        <div class="grid-2">
+            <div class="form-group"><label>Estado civil:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Nombre completo de la pareja:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Fecha de nacimiento:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Lugar de nacimiento:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Nombre completo del Padre:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Fecha de nacimiento del Padre:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Nombre completo de la Madre:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Fecha de nacimiento de la Madre:</label><input type="text" class="form-control"></div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h3>OCUPACIÓN ACTUAL</h3>
+        <div class="form-group"><label>Nombre de la empresa o institución:</label><input type="text" class="form-control"></div>
+        <div class="form-group"><label>Dirección de trabajo:</label><input type="text" class="form-control"></div>
+        <div class="grid-2">
+            <div class="form-group"><label>Teléfono de trabajo:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Nombre del puesto:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Ingreso mensual en quetzales:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Fecha de inicio de ocupación actual y finalización:</label><input type="text" class="form-control"></div>
+        </div>
+        <div class="form-group"><label>Descripción de las actividades que realizaba:</label><textarea class="form-control" rows="3"></textarea></div>
+    </div>
+
+    <div class="form-section">
+        <h3>TRABAJOS ANTERIORES (Últimos 5 años) - Trabajo 1</h3>
+        <div class="form-group"><label>Nombre de la empresa o institución:</label><input type="text" class="form-control"></div>
+        <div class="form-group"><label>Dirección de trabajo:</label><input type="text" class="form-control"></div>
+        <div class="grid-2">
+            <div class="form-group"><label>Teléfono de trabajo:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Nombre del puesto:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Jefe inmediato:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Fecha de inicio y finalización:</label><input type="text" class="form-control"></div>
+        </div>
+        <div class="form-group"><label>Descripción de las actividades que realizaba:</label><textarea class="form-control" rows="2"></textarea></div>
+    </div>
+    
+    <div class="form-section">
+        <h3>TRABAJOS ANTERIORES (Últimos 5 años) - Trabajo 2</h3>
+        <div class="form-group"><label>Nombre de la empresa o institución:</label><input type="text" class="form-control"></div>
+        <div class="form-group"><label>Dirección de trabajo:</label><input type="text" class="form-control"></div>
+        <div class="grid-2">
+            <div class="form-group"><label>Teléfono de trabajo:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Nombre del puesto:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Jefe inmediato:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Fecha de inicio y finalización:</label><input type="text" class="form-control"></div>
+        </div>
+        <div class="form-group"><label>Descripción de las actividades que realizaba:</label><textarea class="form-control" rows="2"></textarea></div>
+    </div>
+
+    <div class="form-section">
+        <h3>ESTUDIOS REALIZADOS</h3>
+        
+        <h4>Universidad</h4>
+        <div class="form-group"><label>Nombre de la universidad:</label><input type="text" class="form-control"></div>
+        <div class="form-group"><label>Nombre de la carrera obtenida:</label><input type="text" class="form-control"></div>
+        <div class="grid-2">
+            <div class="form-group"><label>Fecha de inicio:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Fecha de finalización:</label><input type="text" class="form-control"></div>
+        </div>
+        <div class="form-group"><label>Dirección de la universidad:</label><input type="text" class="form-control"></div>
+
+        <h4>Diversificado</h4>
+        <div class="form-group"><label>Nombre de la institución de la carrera de diversificado:</label><input type="text" class="form-control"></div>
+        <div class="form-group"><label>Nombre de la carrera obtenida:</label><input type="text" class="form-control"></div>
+        <div class="grid-2">
+            <div class="form-group"><label>Fecha de inicio:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Fecha de finalización:</label><input type="text" class="form-control"></div>
+        </div>
+        <div class="form-group"><label>Dirección de la institución:</label><input type="text" class="form-control"></div>
+
+        <h4>Básicos</h4>
+        <div class="form-group"><label>Nombre de la institución de básicos:</label><input type="text" class="form-control"></div>
+        <div class="form-group"><label>Nombre de la carrera obtenida:</label><input type="text" class="form-control"></div>
+        <div class="grid-2">
+            <div class="form-group"><label>Fecha de inicio:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Fecha de finalización:</label><input type="text" class="form-control"></div>
+        </div>
+        <div class="form-group"><label>Dirección de la institución:</label><input type="text" class="form-control"></div>
+    </div>
+
+    <div class="form-section">
+        <h3>PAÍSES VISITADOS (Últimos 5 años incluyendo viajes con DPI)</h3>
+        <div class="form-group"><label>Listado de Países:</label><textarea class="form-control" rows="6"></textarea></div>
+    </div>
+
+    <div class="form-section">
+        <h3>REDES SOCIALES (Últimos 5 años)</h3>
+        <div class="grid-2">
+            <div class="form-group"><label>Nombre de la red social:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Nombre de usuario:</label><input type="text" class="form-control"></div>
+            
+            <div class="form-group"><label>Nombre de la red social:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Nombre de usuario:</label><input type="text" class="form-control"></div>
+            
+            <div class="form-group"><label>Nombre de la red social:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Nombre de usuario:</label><input type="text" class="form-control"></div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h3>CONTACTO EN ESTADOS UNIDOS (Amigo, familiar u hotel)</h3>
+        <div class="form-group"><label>Nombre del contacto:</label><input type="text" class="form-control"></div>
+        <div class="form-group"><label>Dirección del contacto:</label><input type="text" class="form-control"></div>
+        <div class="grid-2">
+            <div class="form-group"><label>Teléfono:</label><input type="text" class="form-control"></div>
+            <div class="form-group"><label>Relación:</label><input type="text" class="form-control"></div>
+        </div>
+        <div class="form-group"><label>Estatus legal:</label><input type="text" class="form-control"></div>
+    </div>
+
+    <div class="form-section">
+        <h3 style="text-align: center;">PREGUNTAS PARA COMPLETAR</h3>
+        <p style="text-align: center; color: red; font-weight: bold;">Si la respuesta es "sí" colocar la información solicitada.</p>
+
+        <div class="pregunta-bloque">
+            <label>¿Ha utilizado algún otro nombre o apellido diferente al que aparece en su pasaporte?</label>
+            <div><label class="radio-inline"><input type="radio" name="p1"> Sí</label><label class="radio-inline"><input type="radio" name="p1"> No</label></div>
+            <input type="text" class="form-control" placeholder="Nombre o apellido que ha utilizado:">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Posee otra nacionalidad aparte de la guatemalteca?</label>
+            <div><label class="radio-inline"><input type="radio" name="p2"> Sí</label><label class="radio-inline"><input type="radio" name="p2"> No</label></div>
+            <input type="text" class="form-control" placeholder="Nombre del país:">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Posee residencia permanente en otro país aparte de Guatemala?</label>
+            <div><label class="radio-inline"><input type="radio" name="p3"> Sí</label><label class="radio-inline"><input type="radio" name="p3"> No</label></div>
+            <input type="text" class="form-control" placeholder="Nombre del país: (Adjuntar una copia de la residencia)">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Ha tenido # de social security o # de pago de impuestos de los Estados Unidos?</label>
+            <div><label class="radio-inline"><input type="radio" name="p4"> Sí</label><label class="radio-inline"><input type="radio" name="p4"> No</label></div>
+            <input type="text" class="form-control" placeholder="Número de social security o de pago de impuestos:">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Quién paga su viaje?</label>
+            <input type="text" class="form-control" style="margin-bottom: 5px;">
+            <input type="text" class="form-control" placeholder="Nombre de la empresa:" style="margin-bottom: 5px;">
+            <div class="grid-2">
+                <input type="text" class="form-control" placeholder="Teléfono:">
+                <input type="text" class="form-control" placeholder="Relación:">
+            </div>
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Va a tener acompañantes en el supuesto viaje?</label>
+            <div><label class="radio-inline"><input type="radio" name="p5"> Sí</label><label class="radio-inline"><input type="radio" name="p5"> No</label></div>
+            <input type="text" class="form-control" placeholder="Nombre y apellido del acompañante:" style="margin-bottom: 5px;">
+            <input type="text" class="form-control" placeholder="Relación que tiene con usted:" style="margin-bottom: 10px;">
+            <input type="text" class="form-control" placeholder="Nombre y apellido del acompañante 2:" style="margin-bottom: 5px;">
+            <input type="text" class="form-control" placeholder="Relación que tiene con usted 2:">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Ha tenido visa de los Estados Unidos?</label>
+            <div><label class="radio-inline"><input type="radio" name="p6"> Sí</label><label class="radio-inline"><input type="radio" name="p6"> No</label></div>
+            <input type="text" class="form-control" placeholder="¿En qué país de le emitieron la visa anterior?">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Le han tomado huellas de sus 10 dedos en los viajes realizados a Estados Unidos?</label>
+            <div><label class="radio-inline"><input type="radio" name="p7"> Sí</label><label class="radio-inline"><input type="radio" name="p7"> No</label></div>
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Ha tenido extravio, robo, cancelación o revocación de visa?</label>
+            <div><label class="radio-inline"><input type="radio" name="p8"> Sí</label><label class="radio-inline"><input type="radio" name="p8"> No</label></div>
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Ha tenido negación de visa de USA?</label>
+            <div><label class="radio-inline"><input type="radio" name="p9"> Sí</label><label class="radio-inline"><input type="radio" name="p9"> No</label></div>
+            <input type="text" class="form-control" placeholder="Fecha apróximada de la negación:">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Ha tenido solicitud de residencia para vivir en Estados Unidos?</label>
+            <div><label class="radio-inline"><input type="radio" name="p10"> Sí</label><label class="radio-inline"><input type="radio" name="p10"> No</label></div>
+            <input type="text" class="form-control" placeholder="¿Quién hizo la petición por usted?:" style="margin-bottom: 5px;">
+            <input type="text" class="form-control" placeholder="¿Qué relación tiene con usted?:" style="margin-bottom: 5px;">
+            <input type="text" class="form-control" placeholder="Fecha apróximada de la petición:">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>Aparte de su teléfono principal de contacto, ¿tiene algún número de teléfono secundario de contacto?</label>
+            <div><label class="radio-inline"><input type="radio" name="p11"> Sí</label><label class="radio-inline"><input type="radio" name="p11"> No</label></div>
+            <input type="text" class="form-control" placeholder="Teléfono secundario de contacto:">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Ha utilizado otro número de teléfono personal en los últimos 5 años aparte de los que ya aportó?</label>
+            <div><label class="radio-inline"><input type="radio" name="p12"> Sí</label><label class="radio-inline"><input type="radio" name="p12"> No</label></div>
+            <input type="text" class="form-control" placeholder="Teléfono anterior:">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Ha utilizado otro correo electrónico personal, en los últimos 5 años aparte del que ya reportó?</label>
+            <div><label class="radio-inline"><input type="radio" name="p13"> Sí</label><label class="radio-inline"><input type="radio" name="p13"> No</label></div>
+            <input type="text" class="form-control" placeholder="Correo electrónico:">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Ha tenido extravio o robo de pasaporte?</label>
+            <div><label class="radio-inline"><input type="radio" name="p14"> Sí</label><label class="radio-inline"><input type="radio" name="p14"> No</label></div>
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Alguno de sus padres vive en Estados Unidos?</label>
+            <div><label class="radio-inline"><input type="radio" name="p15"> Sí</label><label class="radio-inline"><input type="radio" name="p15"> No</label></div>
+            <input type="text" class="form-control" placeholder="¿Quién de los dos?:" style="margin-bottom: 5px;">
+            <input type="text" class="form-control" placeholder="¿Qué estatus tiene en Estados Unidos?">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Tiene familiares en primer grado (hermanos, hijos o esposo) que vivan en Estados Unidos?</label>
+            <div><label class="radio-inline"><input type="radio" name="p16"> Sí</label><label class="radio-inline"><input type="radio" name="p16"> No</label></div>
+            <input type="text" class="form-control" placeholder="Nombre completo de los familiares:" style="margin-bottom: 5px;">
+            <input type="text" class="form-control" placeholder="¿Qué estatus tiene en Estados Unidos?">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Tiene familiares en segundo grado (primos, tíos, sobrinos, abuelos) que vivan en Estados Unidos?</label>
+            <div><label class="radio-inline"><input type="radio" name="p17"> Sí</label><label class="radio-inline"><input type="radio" name="p17"> No</label></div>
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Cuál es su sueldo actual en quetzales?</label>
+            <input type="text" class="form-control">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Habla algún otro idioma aparte del español?</label>
+            <div><label class="radio-inline"><input type="radio" name="p18"> Sí</label><label class="radio-inline"><input type="radio" name="p18"> No</label></div>
+            <input type="text" class="form-control" placeholder="Idioma:">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Pertenece a alguna organización profesional, social o caritativa de Guatemala?</label>
+            <div><label class="radio-inline"><input type="radio" name="p19"> Sí</label><label class="radio-inline"><input type="radio" name="p19"> No</label></div>
+            <input type="text" class="form-control" placeholder="Nombre de la organización:">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Tiene entrenamiento especializado en armas de fuego, explosivos, armas nucleares, armas químicas?</label>
+            <div><label class="radio-inline"><input type="radio" name="p20"> Sí</label><label class="radio-inline"><input type="radio" name="p20"> No</label></div>
+            <input type="text" class="form-control" placeholder="¿En qué tiene entrenamiento?:" style="margin-bottom: 5px;">
+            <input type="text" class="form-control" placeholder="Nombre de la institución en qué recibió el entrenamiento:">
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Ha sido arrestada por alguna ofensa o crimen?</label>
+            <div><label class="radio-inline"><input type="radio" name="p21"> Sí</label><label class="radio-inline"><input type="radio" name="p21"> No</label></div>
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Ha sido deportada de algún país?</label>
+            <div><label class="radio-inline"><input type="radio" name="p22"> Sí</label><label class="radio-inline"><input type="radio" name="p22"> No</label></div>
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Ha sobrepasado el periodo de tiempo permitido de 6 meses en algún viaje a Estados Unidos?</label>
+            <div><label class="radio-inline"><input type="radio" name="p23"> Sí</label><label class="radio-inline"><input type="radio" name="p23"> No</label></div>
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Prestó servicio militar?</label>
+            <div><label class="radio-inline"><input type="radio" name="p24"> Sí</label><label class="radio-inline"><input type="radio" name="p24"> No</label></div>
+            <input type="text" class="form-control" placeholder="Rama del ejército a la que perteneció:" style="margin-bottom: 5px;">
+            <input type="text" class="form-control" placeholder="Último rango que obtuvo:" style="margin-bottom: 5px;">
+            <div class="grid-2">
+                <input type="text" class="form-control" placeholder="Fecha que inició:">
+                <input type="text" class="form-control" placeholder="Fecha que finalizó:">
+            </div>
+        </div>
+
+        <div class="pregunta-bloque">
+            <label>¿Presto servicio o perteneció a guerrillas, paramilitares o insurgentes?</label>
+            <div><label class="radio-inline"><input type="radio" name="p25"> Sí</label><label class="radio-inline"><input type="radio" name="p25"> No</label></div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div style="background-color: #f0f0f0; padding: 15px; border-radius: 5px; text-align: center; margin-bottom: 30px;">
+            <p style="font-weight: bold; margin: 0;">Grupo SUVISA se reserva el derecho de confirmar que la información presentada por el cliente sea verídica.</p>
+            <p style="margin: 5px 0 0 0;">Parte de la atención personalizada por grupo SUVISA es brindarle acompañamiento previamente al día de cita.</p>
+        </div>
+
+        <div class="grid-2" style="margin-top: 40px; text-align: center;">
+            <div>
+                <input type="text" class="form-control" style="border: none; border-bottom: 1px solid #000; background: transparent; text-align: center;" placeholder="Escriba su nombre aquí">
+                <label style="margin-top: 5px; display: block;">Nombre del cliente</label>
+                
+                <div style="border-bottom: 1px solid #000; height: 50px; margin-top: 20px;"></div>
+                <label style="margin-top: 5px; display: block;">Firma</label>
+            </div>
+            <div>
+                <input type="text" class="form-control" style="border: none; border-bottom: 1px solid #000; background: transparent; text-align: center;" placeholder="Escriba nombre del asesor">
+                <label style="margin-top: 5px; display: block;">Nombre del asesor</label>
+                
+                <div style="border-bottom: 1px solid #000; height: 50px; margin-top: 20px;"></div>
+                <label style="margin-top: 5px; display: block;">Firma</label>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div style="max-width: 900px; margin: 0 auto;">
+    <button class="btn-descargar" id="btnDescargar" onclick="generarPDF()">Descargar Formulario Completo en PDF</button>
+</div>
+
+<script>
+    function generarPDF() {
+        const elemento = document.getElementById('formulario-suvisa');
+        const boton = document.getElementById('btnDescargar');
+        
+        boton.innerText = "Generando PDF, por favor espere...";
+        boton.disabled = true;
+
+        const opciones = {
+            margin:       10,
+            filename:     'Formulario_Completo_SUVISA.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2 },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        html2pdf().set(opciones).from(elemento).save().then(() => {
+            boton.innerText = "Descargar Formulario Completo en PDF";
+            boton.disabled = false;
+        });
+    }
+</script>
+
+</body>
+</html>
